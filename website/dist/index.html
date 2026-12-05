@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does perplexity rank answers inside one prompt? A study of Artificial Hivemind</title>
+  <meta name="description" content="An independent check of whether a small language model's perplexity orders responses to the same prompt the way human raters do, on the released Infinity-Chat ratings.">
+  <script type="module" crossorigin src="/perplexity-within-query-calibration/assets/main-uTdlwbkM.js"></script>
+  <link rel="stylesheet" crossorigin href="/perplexity-within-query-calibration/assets/main-C5bl9Fbb.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="masthead-name">Tally sheet: perplexity against crowd ratings</p>
+    <nav aria-label="Sections">
+      <a href="#paper">Paper</a>
+      <a href="#study">Our study</a>
+      <a href="#bench">Query bench</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs data.json from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="question">
+        <div class="hero-text">
+          <h1 id="question">When many people rate fifteen answers to the same open prompt, does a language model's perplexity put those answers in the same order?</h1>
+          <h2 class="setting">The paper, on all 750 rated responses (50 prompts)</h2>
+          <p>Artificial Hivemind reports that Qwen2.5-0.5B-Instruct perplexity correlates with the mean human rating at Spearman 0.352 across the 750 responses, and only 0.142 on the 123 responses where raters disagreed most.</p>
+          <h2 class="setting">Our test, on 600 held-out responses (40 prompts)</h2>
+          <p data-claim="C1"></p>
+          <h2 class="setting">Length control, same 600 responses</h2>
+          <p data-claim="C3"></p>
+          <p class="action"><a class="button-link" href="#bench">Open the query bench</a></p>
+        </div>
+        <figure class="hero-case" aria-labelledby="saved-title">
+          <h2 id="saved-title" class="setting">Saved example: one prompt, its 15 responses</h2>
+          <p class="saved-query" id="saved-query"></p>
+          <div id="saved-tally" class="saved-tally"></div>
+          <figcaption id="saved-caption"></figcaption>
+        </figure>
+      </section>
+
+      <section id="paper" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: perplexity against crowd ratings on all 750 responses</h2>
+        <div class="two-col">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Artificial Hivemind asks whether language models, reward models and LM judges agree with people on open-ended prompts where many answers are reasonable. For the absolute-rating part, the authors collected 23 to 26 ratings on a 1 to 5 scale for each of 15 responses to each of 50 prompts, and released them as Infinity-Chat.</p>
+            <h3>Its method in plain terms</h3>
+            <p>Each response is scored by how surprising the model finds it (perplexity, computed over the chat template with the prompt and the response). Lower perplexity counts as a better answer. The paper then takes one Spearman correlation between that score and the mean rating, pooled over all 750 responses, and repeats it on the subset with the highest rater disagreement.</p>
+          </div>
+          <div>
+            <h3>What it reported for the smallest model</h3>
+            <p>Spearman 0.352 on all 750 responses; 0.142 on the 123 most disputed. The paper reads the drop as models matching people less where people disagree.</p>
+            <h3>What we reproduced</h3>
+            <p data-claim="C7"></p>
+            <h3>The paper's disputed-item split, on our 600-response cohort</h3>
+            <p data-claim="C6"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="study" aria-labelledby="study-h">
+        <h2 id="study-h">Our extension: ranking inside each prompt, 600 responses (40 prompts)</h2>
+        <p class="lede">A pooled correlation mixes two things: whether the model ranks answers within a prompt, and whether some prompts have both low perplexity and high ratings. We registered one test that separates them: D is the mean within-prompt Spearman of the response-only score, minus the pooled Spearman of the paper's full-sequence score.</p>
+        <div class="two-col">
+          <div>
+            <h3>Primary result, 600 responses (40 prompts)</h3>
+            <p data-claim="C1"></p>
+            <p data-claim="C2"></p>
+            <h3>Other scorer splits, same cohort</h3>
+            <p data-claim="C5"></p>
+          </div>
+          <div>
+            <h3>Why pooling can mislead: prompt identity, same cohort</h3>
+            <p data-claim="C4"></p>
+            <h3>Length control, same cohort</h3>
+            <p data-claim="C3"></p>
+            <p>Length reaches a pooled correlation as high as perplexity while ordering answers inside a prompt close to chance, so a pooled value of this size does not show within-prompt ranking.</p>
+          </div>
+        </div>
+        <figure class="chart" aria-labelledby="chart-h">
+          <h3 id="chart-h">Within-prompt Spearman of response-only perplexity, one dot per prompt (40 prompts)</h3>
+          <div class="scroll-region" role="region" aria-label="Dot strip of within-prompt Spearman values" tabindex="0">
+            <svg id="strip" viewBox="0 0 720 150" role="img" aria-labelledby="strip-desc"><desc id="strip-desc">Each dot is one prompt's Spearman between negative response-only perplexity and mean rating over its 15 responses. Labelled rules mark the mean over prompts and the pooled full-sequence value.</desc></svg>
+          </div>
+          <figcaption id="strip-caption"></figcaption>
+        </figure>
+      </section>
+
+      <section id="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Query bench: one prompt from the 40-prompt cohort, its 15 responses</h2>
+        <p class="lede">Pick a prompt, choose a scorer and see whether it puts the responses in the order the raters did. Select a response to read it and its votes. The ranking card you export can be checked with website/tools/check_export.py.</p>
+        <div class="bench-controls">
+          <label for="query">Prompt</label>
+          <select id="query"></select>
+          <fieldset class="scorers">
+            <legend>Scorer</legend>
+            <button type="button" data-scorer="resp" aria-pressed="true">Response-only perplexity</button>
+            <button type="button" data-scorer="full" aria-pressed="false">Full-sequence perplexity</button>
+            <button type="button" data-scorer="len" aria-pressed="false">Response length</button>
+          </fieldset>
+        </div>
+        <p id="result" class="result" aria-live="polite"></p>
+        <div class="bench">
+          <div class="scroll-region table-wrap" role="region" aria-labelledby="table-cap" tabindex="0">
+            <table id="tally">
+              <caption id="table-cap">Responses in the raters' order, with the scorer's rank beside them</caption>
+              <thead><tr><th scope="col">People</th><th scope="col">Response</th><th scope="col">Votes</th><th scope="col">Mean rating</th><th scope="col">Scorer rank</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <aside class="evidence" aria-labelledby="evidence-h">
+            <h3 id="evidence-h">Evidence sheet</h3>
+            <div id="evidence"></div>
+          </aside>
+        </div>
+        <div class="compare" aria-labelledby="compare-h">
+          <h3 id="compare-h">Compare scorers on this prompt against the mean over 40 prompts</h3>
+          <div class="scroll-region" role="region" aria-labelledby="compare-h" tabindex="0">
+            <table id="compare"><thead><tr><th scope="col">Scorer</th><th scope="col">This prompt</th><th scope="col">Mean over 40 prompts</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <div class="bench-actions">
+          <button id="play" type="button">Walk the ranking</button>
+          <button id="pause" type="button">Pause</button>
+          <span id="playstate" aria-live="polite">paused</span>
+          <button id="export" type="button">Export ranking card</button>
+        </div>
+      </section>
+
+      <section class="disclosures" aria-label="Details">
+        <details>
+          <summary>Methods and limits</summary>
+          <p data-claim="C10"></p>
+          <p data-claim="C11"></p>
+          <p>Within-prompt Spearman uses the 15 responses the authors kept per prompt, chosen to be diverse, so it measures ranking among different answers. Nothing here covers larger models, reward models or LM judges.</p>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <p data-claim="C8"></p>
+          <p data-claim="C9"></p>
+          <p id="provenance"></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: Liwei Jiang, Yuanjun Chai, Margaret Li, Mickel Liu, Raymond Fok, Nouha Dziri, Yulia Tsvetkov, Maarten Sap, Alon Albalak, Yejin Choi. Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond). <a href="https://arxiv.org/abs/2510.22954">arXiv abstract page</a>.</li>
+            <li>Data: Infinity-Chat absolute ratings, released by the authors on Hugging Face (liweijiang/infinite-chats-human-absolute), CC BY 4.0. Response excerpts on this page come from that release.</li>
+            <li>Model: Qwen2.5-0.5B-Instruct from Qwen on Hugging Face, Apache 2.0.</li>
+            <li>Design review list: unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/perplexity-within-query-calibration">Source and supplied research evidence</a></p></body>
+</html>

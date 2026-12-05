@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-082-bench"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "choose response length scorer", "actions": [{"click": "[data-scorer=len]"}], "expect": [{"text": ["#result", "Response length: Spearman"]}]},
+    {"name": "choose another prompt", "actions": [{"select": ["#query", "5183fd9dfe326fd2b465004981be1d963fed4c6c672f72966a68f4844b5655dd"]}], "expect": [{"text": ["#result", "over these 15 responses"]}]},
+    {"name": "inspect a response", "actions": [{"click": "#tally tbody tr:nth-child(3) .row-btn"}], "expect": [{"visible": "#evidence .excerpt"}, {"count": ["#tally tr.selected", 1]}]},
+    {"name": "open methods", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

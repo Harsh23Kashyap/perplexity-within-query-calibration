@@ -1,0 +1,4 @@
+{"step": "score", "start": 1796145420.566209}
+{"step": "score", "end": 1796146343.224999, "returncode": 0, "seconds": 922.654}
+{"step": "analyze", "start": 1796146343.225725}
+{"step": "analyze", "end": 1796146519.019914, "returncode": 0, "seconds": 175.791}

@@ -1,0 +1,292 @@
+{
+ "validator": "validate/validate_ext.py",
+ "inputs": {
+  "results/runs/ext-1/eval-scores.jsonl": "7346306e92eca11da8af33fd5fa1d2f3854cf8ecfe5e0a7801e3425368f53c70",
+  "results/runs/ext-1/eval-summary.json": "622f26eb5a83e55bf2cce86abd709b81d3927e558fc74be518ec623d30d8134f"
+ },
+ "data": {
+  "parquet_sha256": "2b187edad8fbca1c059150b5f5b7d625c168dfcefff531d97f1ec64b21ef99b5"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "parquet sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": "2b187edad8fb"
+  },
+  {
+   "name": "sealed files unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rows in ascending file order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "membership equals the eval cohort (40 queries, 600 items)",
+   "ok": true,
+   "detail": "600 rows vs 600 expected"
+  },
+  {
+   "name": "qkey equals sha256 of the row's query",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resp_chars equals response length",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "perplexities positive and finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "0 < prefix_tokens < n_tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "15 responses per query",
+   "ok": true,
+   "detail": "40 queries"
+  },
+  {
+   "name": "recompute items",
+   "ok": true,
+   "detail": "reported 600, recomputed 600"
+  },
+  {
+   "name": "recompute queries",
+   "ok": true,
+   "detail": "reported 40, recomputed 40"
+  },
+  {
+   "name": "recompute pooled_full",
+   "ok": true,
+   "detail": "reported 0.30252776194559516, recomputed 0.30252776194559516"
+  },
+  {
+   "name": "recompute pooled_resp",
+   "ok": true,
+   "detail": "reported 0.19450082972407015, recomputed 0.19450082972407015"
+  },
+  {
+   "name": "recompute pooled_len",
+   "ok": true,
+   "detail": "reported -0.3319238371589219, recomputed -0.3319238371589219"
+  },
+  {
+   "name": "recompute query_r2_log_full_ppl",
+   "ok": true,
+   "detail": "reported 0.7654189852190123, recomputed 0.7654189852190123"
+  },
+  {
+   "name": "recompute within_neg_full",
+   "ok": true,
+   "detail": "reported 0.1274067585011395, recomputed 0.1274067585011395"
+  },
+  {
+   "name": "recompute within_neg_full_sd",
+   "ok": true,
+   "detail": "reported 0.2981218727787553, recomputed 0.29812187277875535"
+  },
+  {
+   "name": "recompute within_neg_resp",
+   "ok": true,
+   "detail": "reported 0.14808948304065483, recomputed 0.1480894830406548"
+  },
+  {
+   "name": "recompute within_neg_resp_sd",
+   "ok": true,
+   "detail": "reported 0.26573516663591107, recomputed 0.26573516663591107"
+  },
+  {
+   "name": "recompute within_neg_len",
+   "ok": true,
+   "detail": "reported -0.062342140554165634, recomputed -0.06234214055416563"
+  },
+  {
+   "name": "recompute within_neg_len_sd",
+   "ok": true,
+   "detail": "reported 0.34672137199179776, recomputed 0.34672137199179776"
+  },
+  {
+   "name": "recompute primary_diff",
+   "ok": true,
+   "detail": "reported -0.15443827890494033, recomputed -0.15443827890494036"
+  },
+  {
+   "name": "recompute high_entropy.16.n",
+   "ok": true,
+   "detail": "reported 92, recomputed 92"
+  },
+  {
+   "name": "recompute high_entropy.16.pooled_full",
+   "ok": true,
+   "detail": "reported 0.10878496954024243, recomputed 0.10878496954024243"
+  },
+  {
+   "name": "recompute high_entropy.14.n",
+   "ok": true,
+   "detail": "reported 75, recomputed 75"
+  },
+  {
+   "name": "recompute high_entropy.14.pooled_full",
+   "ok": true,
+   "detail": "reported -0.019423570272343815, recomputed -0.019423570272343815"
+  },
+  {
+   "name": "recompute high_entropy.12.n",
+   "ok": true,
+   "detail": "reported 65, recomputed 65"
+  },
+  {
+   "name": "recompute high_entropy.12.pooled_full",
+   "ok": true,
+   "detail": "reported -0.01367631041246802, recomputed -0.01367631041246802"
+  },
+  {
+   "name": "recompute high_entropy.10.n",
+   "ok": true,
+   "detail": "reported 53, recomputed 53"
+  },
+  {
+   "name": "recompute high_entropy.10.pooled_full",
+   "ok": true,
+   "detail": "reported -0.04082957370014647, recomputed -0.04082957370014647"
+  },
+  {
+   "name": "recompute high_entropy.8.n",
+   "ok": true,
+   "detail": "reported 44, recomputed 44"
+  },
+  {
+   "name": "recompute high_entropy.8.pooled_full",
+   "ok": true,
+   "detail": "reported -0.10345964480402421, recomputed -0.10345964480402421"
+  },
+  {
+   "name": "recompute high_entropy.6.n",
+   "ok": true,
+   "detail": "reported 30, recomputed 30"
+  },
+  {
+   "name": "recompute high_entropy.6.pooled_full",
+   "ok": true,
+   "detail": "reported -0.10505220237923586, recomputed -0.10505220237923586"
+  },
+  {
+   "name": "recompute high_entropy.4.n",
+   "ok": true,
+   "detail": "reported 20, recomputed 20"
+  },
+  {
+   "name": "recompute high_entropy.4.pooled_full",
+   "ok": true,
+   "detail": "reported -0.14318047139489698, recomputed -0.14318047139489698"
+  },
+  {
+   "name": "recompute high_entropy.2.n",
+   "ok": true,
+   "detail": "reported 10, recomputed 10"
+  },
+  {
+   "name": "recompute high_entropy.2.pooled_full",
+   "ok": true,
+   "detail": "reported 0.07926976633148354, recomputed 0.07926976633148354"
+  },
+  {
+   "name": "bootstrap CI of D within 0.01",
+   "ok": true,
+   "detail": "reported [-0.3240624354586461, 0.02336840410024922], recomputed (-0.3240624354586461, 0.02336840410024922)"
+  },
+  {
+   "name": "bootstrap CI of within response-only within 0.01",
+   "ok": true,
+   "detail": "reported [0.06936613402468798, 0.22455757694248954], recomputed (0.06936613402468798, 0.2245575769424895)"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two records",
+   "rejected": true
+  },
+  {
+   "name": "score change: one full_ppl set to 10x the maximum",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one eval row replaced by a dev row",
+   "rejected": true
+  },
+  {
+   "name": "membership change: last record dropped",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one item's mean rating mirrored on the 1 to 5 scale",
+   "rejected": true
+  },
+  {
+   "name": "label flip: one record's query key moved to another query",
+   "rejected": true
+  },
+  {
+   "name": "summary edit: D shifted by 0.01",
+   "rejected": true
+  }
+ ],
+ "tolerances": {
+  "deterministic": 1e-09,
+  "bootstrap_ci": 0.01
+ },
+ "recomputed": {
+  "primary_endpoint": -0.15443827890494036,
+  "items": 600,
+  "queries": 40,
+  "pooled_full": 0.30252776194559516,
+  "pooled_resp": 0.19450082972407015,
+  "pooled_len": -0.3319238371589219,
+  "query_r2_log_full_ppl": 0.7654189852190123,
+  "within_neg_full": 0.1274067585011395,
+  "within_neg_full_sd": 0.29812187277875535,
+  "within_neg_resp": 0.1480894830406548,
+  "within_neg_resp_sd": 0.26573516663591107,
+  "within_neg_len": -0.06234214055416563,
+  "within_neg_len_sd": 0.34672137199179776,
+  "primary_diff": -0.15443827890494036,
+  "high_entropy.16.n": 92,
+  "high_entropy.16.pooled_full": 0.10878496954024243,
+  "high_entropy.14.n": 75,
+  "high_entropy.14.pooled_full": -0.019423570272343815,
+  "high_entropy.12.n": 65,
+  "high_entropy.12.pooled_full": -0.01367631041246802,
+  "high_entropy.10.n": 53,
+  "high_entropy.10.pooled_full": -0.04082957370014647,
+  "high_entropy.8.n": 44,
+  "high_entropy.8.pooled_full": -0.10345964480402421,
+  "high_entropy.6.n": 30,
+  "high_entropy.6.pooled_full": -0.10505220237923586,
+  "high_entropy.4.n": 20,
+  "high_entropy.4.pooled_full": -0.14318047139489698,
+  "high_entropy.2.n": 10,
+  "high_entropy.2.pooled_full": 0.07926976633148354,
+  "primary_diff_ci95": [
+   -0.3240624354586461,
+   0.02336840410024922
+  ],
+  "within_neg_resp_ci95": [
+   0.06936613402468798,
+   0.2245575769424895
+  ]
+ }
+}

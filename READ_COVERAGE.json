@@ -1,0 +1,53 @@
+{
+  "paper": {
+    "title": "Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)",
+    "version": "arXiv v2",
+    "url": "https://arxiv.org/abs/2510.22954v2",
+    "pdf_sha256": "c1ac82916d2f76aa501e96a50466030d432c67eec42fdb8ddc11344f83a152fe"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "4 How Do LMs, Reward Models, and LM Judges Handle Alternative Responses to Open-Ended Queries?",
+    "6 Conclusion",
+    "Appendix A.1 Limitations",
+    "Appendix: Human Annotation Details",
+    "Appendix: Model Selection and Score Generation Details (LM perplexity paragraph)",
+    "Appendix: Disagreed Responses",
+    "Table 20 (disagreement-based subset methods)",
+    "Table 19 (similarity-based subset methods)",
+    "Appendix per-model table for absolute-rating disagreement (label tab:abs_disagree_breakdown_human_vs_models, LM rows)"
+  ],
+  "reading_note": "Sections were read from the arXiv LaTeX source; PDF page numbers were mapped with pdftotext.",
+  "pages_total": 70,
+  "pages_read": 14,
+  "pages_read_list": [1, 2, 7, 8, 9, 10, 19, 49, 50, 51, 52, 53, 61, 62],
+  "pages_skimmed": 56,
+  "figures_total": 24,
+  "figures_inspected": [
+    "Figure 10 (abs_responses_combined.pdf, rendered as image)",
+    "Figure 9 (abs_entropy_examples.pdf, rendered as image)"
+  ],
+  "code": {
+    "repo": "https://github.com/liweijiang/artificial-hivemind",
+    "commit": "ff3b875669db2c6d8bb9f3970fb383013d936d60",
+    "license": "none found",
+    "files_read": [
+      {"path": "src/human_annotations/main_run_lm_ppl.py", "lines": 97},
+      {"path": "src/human_annotations/main_analysis_abs.py (lines 17-63 and 195-345 of 1051)", "lines": 198}
+    ]
+  },
+  "excluded": [
+    {"path": "Section 2 and 3 (taxonomy and generation diversity)", "reason": "needs fresh generations from 25+ models; not reproduced"},
+    {"path": "pairwise preference analysis", "reason": "not the reproduced result"},
+    {"path": "reward model and LM judge scoring", "reason": "larger models or paid API; not the reproduced result"},
+    {"path": "src/data_construction, src/model_calibration_analysis", "reason": "outside the reproduced code path"}
+  ],
+  "open_questions": [
+    "Section 4 text says Pearson correlation, while figure captions, table captions and the code (scipy.stats.spearmanr) use Spearman. The reproduction follows the code: Spearman.",
+    "The paper says 25 ratings per item; the released file has 23 to 26 labels per item (525 of 750 items have exactly 25).",
+    "Perplexity in the code is over the whole chat-templated conversation (query, template and response tokens), fp16 on GPU. A CPU fp32 run may differ slightly; tolerance must be set before running.",
+    "Whether the Qwen chat template's default system prompt was present in the authors' run depends on the transformers version they used; not stated."
+  ]
+}

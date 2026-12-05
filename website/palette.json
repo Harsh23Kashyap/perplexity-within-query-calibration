@@ -1,0 +1,18 @@
+{"pairs": [
+ {"name": "light text", "fg": "#1f1c14", "bg": "#f6f2e7", "kind": "text"},
+ {"name": "light text raised", "fg": "#1f1c14", "bg": "#fffcf3", "kind": "text"},
+ {"name": "light muted", "fg": "#554f41", "bg": "#f6f2e7", "kind": "text"},
+ {"name": "light muted raised", "fg": "#554f41", "bg": "#fffcf3", "kind": "text"},
+ {"name": "light accent", "fg": "#6a5a00", "bg": "#f6f2e7", "kind": "text"},
+ {"name": "light accent raised", "fg": "#6a5a00", "bg": "#fffcf3", "kind": "text"},
+ {"name": "light hairline", "fg": "#8c8370", "bg": "#f6f2e7", "kind": "ui"},
+ {"name": "light hairline raised", "fg": "#8c8370", "bg": "#fffcf3", "kind": "ui"},
+ {"name": "dark text", "fg": "#eee8d6", "bg": "#17150f", "kind": "text"},
+ {"name": "dark text raised", "fg": "#eee8d6", "bg": "#211e16", "kind": "text"},
+ {"name": "dark muted", "fg": "#b8b09a", "bg": "#17150f", "kind": "text"},
+ {"name": "dark muted raised", "fg": "#b8b09a", "bg": "#211e16", "kind": "text"},
+ {"name": "dark accent", "fg": "#d4bd4a", "bg": "#17150f", "kind": "text"},
+ {"name": "dark accent raised", "fg": "#d4bd4a", "bg": "#211e16", "kind": "text"},
+ {"name": "dark hairline", "fg": "#7d7459", "bg": "#17150f", "kind": "ui"},
+ {"name": "dark hairline raised", "fg": "#7d7459", "bg": "#211e16", "kind": "ui"}
+]}

@@ -1,0 +1,9 @@
+# Structural numbers shown on the page that are not results: rating scale ends, raters per response (PROTOCOL.md), model and license version names.
+1
+5
+23
+26
+2.5
+0.5
+2.0
+4.0
