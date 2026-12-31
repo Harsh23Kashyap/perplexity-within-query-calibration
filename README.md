@@ -1,5 +1,7 @@
 # Within-query versus pooled calibration of LM perplexity on Infinity-Chat ratings
 
+[Study website](https://harsh23kashyap.github.io/perplexity-within-query-calibration/)
+
 An independent study built on the paper "Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)" (Jiang et al., arXiv 2510.22954v2, NeurIPS 2025 Datasets and Benchmarks). It reproduces one result from Section 4 for one small model, tests a follow-up question, and includes a static site where a reader can inspect each of the 40 evaluation prompts.
 
 ## The question
