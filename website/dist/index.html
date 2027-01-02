@@ -29,15 +29,18 @@
     <div id="app" hidden>
       <section class="hero" aria-labelledby="question">
         <div class="hero-text">
-          <h1 id="question">Perplexity versus human answer rankings</h1>
-<details class="study-question"><summary>Read the full question</summary><p>When many people rate fifteen answers to the same open prompt, does a language model's perplexity put those answers in the same order?</p></details>
+          <h1 id="question">Does perplexity rank answers the way people do?</h1>
+          <p>Across 40 prompts, average rank correlation with human ratings was <strong>0.148 within prompts</strong> using response-only scores, versus <strong>0.303 across all 600 answers</strong> using full-sequence scores. The interval for the difference crossed zero.</p>
+          <p class="action"><a class="button-link" href="#bench">Compare the rankings on a saved prompt</a></p>
+          <details>
+            <summary>See the source comparison and length control</summary>
           <h2 class="setting">The paper, on all 750 rated responses (50 prompts)</h2>
           <p>Artificial Hivemind reports that Qwen2.5-0.5B-Instruct perplexity correlates with the mean human rating at Spearman 0.352 across the 750 responses, and only 0.142 on the 123 responses where raters disagreed most.</p>
           <h2 class="setting">Our test, on 600 held-out responses (40 prompts)</h2>
           <p data-claim="C1"></p>
           <h2 class="setting">Length control, same 600 responses</h2>
           <p data-claim="C3"></p>
-          <p class="action"><a class="button-link" href="#bench">Open the query bench</a></p>
+          </details>
         </div>
         <figure class="hero-case" aria-labelledby="saved-title">
           <h2 id="saved-title" class="setting">Saved example: one prompt, its 15 responses</h2>
@@ -95,7 +98,7 @@
         </figure>
       </section>
 
-      <section id="bench" aria-labelledby="bench-h">
+      <section id="bench" aria-labelledby="bench-h" tabindex="-1">
         <h2 id="bench-h">Query bench: one prompt from the 40-prompt cohort, its 15 responses</h2>
         <p class="lede">Choose a prompt and a scorer to compare its order with the human ratings. Select a response to read it and see its votes. The repository’s checker verifies the downloaded ranking.</p>
         <div class="bench-controls">
